@@ -175,7 +175,7 @@ footer p{margin:0 0 12px;line-height:1.55}
 <div class="open rv" id="st">Verificando horario…</div>
 <ul class="info rv">
 <li><b>Dirección</b><span>Av. Florencio Barrios #1685, Torre 4, Local 3, Las Condes</span></li>
-<li><b>Horario</b><span>Lun a Vie 9:00–18:30 · Sáb 9:00–14:00</span></li>
+<li><b>Horario</b><span>Lun a Vie 9:00–18:00 · Sáb 9:00–14:00</span></li>
 <li><b>Teléfono</b><span>+56 9 8239 4468</span></li>
 <li><b>En tienda</b><span>Equipos, repuestos, gas y accesorios</span></li></ul>
 <a class="btn rv" href="tel:+56982394468">📞 Contactar</a>
@@ -239,7 +239,7 @@ document.getElementById("lgh").src=document.getElementById("lgf").src;var hd=doc
 function count(el){var n=+el.dataset.n,t=0;(function s(){t+=n/60;if(t>=n)t=n;el.textContent=Math.round(t).toLocaleString("es")+el.dataset.s;if(t<n)requestAnimationFrame(s)})()}
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("on");e.target.querySelectorAll("[data-n]").forEach(count);io.unobserve(e.target)}})},{threshold:.15});
 document.querySelectorAll(".rv").forEach(function(e){io.observe(e)});
-var d=new Date(),h=d.getHours()+d.getMinutes()/60,w=d.getDay(),op=(w>=1&&w<=5&&h>=9&&h<18.5)||(w===6&&h>=9&&h<14),st=document.getElementById("st");
+var d=new Date(),h=d.getHours()+d.getMinutes()/60,w=d.getDay(),op=(w>=1&&w<=5&&h>=9&&h<18)||(w===6&&h>=9&&h<14),st=document.getElementById("st");
 st.textContent=op?"Abierto ahora":"Cerrado ahora";if(!op)st.style.setProperty("--x","1");
 function wa(t){return"https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(t)}
 document.getElementById("wa").href=wa("Hola, quiero información sobre climatización.");
